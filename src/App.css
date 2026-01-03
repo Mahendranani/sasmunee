@@ -1,0 +1,497 @@
+/* IMPORT FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #FAF3EB;         /* Light Cream Background */
+  --card-bg: #F5EBE0;    /* Slightly darker for cards */
+  --white: #ffffff;
+  --accent: #D9B27C;     /* Gold/Tan Accent */
+  
+  --text-heading: #4A3B2A; /* Dark Brown for Headings */
+  --text-body: #595048;    /* Softer Brown-Grey for Body */
+  
+  --border: #E6D7C3;
+  --border-strong: #D1C2AD;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Crimson Text', serif;
+}
+
+/* ---------- BASE ---------- */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.section {
+  padding: 100px 80px;
+}
+
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  color: var(--text-heading);
+  margin-top: 0;
+}
+
+h1 { font-weight: 700; }
+h2 { font-weight: 700; }
+h3 { font-weight: 600; }
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- NAVBAR ---------- */
+
+.navbar {
+  height: 88px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 80px;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-mark {
+  width:80px;
+  height: auto;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navbar-links a {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--text-heading);
+  transition: color 0.2s ease;
+}
+
+.navbar-links a:hover {
+  color: var(--accent);
+}
+
+.navbar-links a.nav-contact {
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  font-weight: 600;
+}
+
+/* ---------- HERO ---------- */
+
+.hero {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 80px;
+  padding: 80px 80px 100px;
+}
+
+/* 1. Keep your existing container rule */
+.hero-brand-mobile {
+  width: 100%;
+  max-width: none;
+  display: block;
+  margin: 0 auto 20px;
+  padding-top: 0%; /* Added bottom margin for spacing */
+}
+
+/* 2. NEW RULE: Target the image INSIDE the container */
+.hero-brand-mobile .logo-mark {
+  width: 100%;      /* Make the image fill the container */
+  max-width: 220px; /* Optional: Set a maximum size so it doesn't get too huge */
+  height: auto;
+}
+.hero-content {
+  max-width: 700px;
+}
+
+.hero h1 {
+  font-size: 56px;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  color: var(--text-body);
+}
+
+.hero-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 32px;
+}
+
+.hero-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-heading);
+}
+
+.hero-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--text-heading);
+}
+
+.hero-tagline {
+  font-weight: 700;
+  font-size: 18px;
+  margin: 32px 0;
+  color: var(--text-heading);
+  font-family: var(--font-heading);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn {
+  padding: 14px 28px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  transition: all 0.2s ease;
+}
+
+.btn-filled {
+  background: var(--text-heading);
+  border: 1px solid var(--text-heading);
+  color: var(--white);
+}
+
+.btn-filled:hover {
+  background: #2e241a;
+}
+
+.btn-outline {
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-heading);
+}
+
+.hero-bottle-img {
+  width: 100%;
+  max-width: 1000px;
+  margin-top: 150px;;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.12));
+  display: block;
+  align-items: right;
+}
+
+/* ---------- WHY SECTION ---------- */
+
+.section-why .section-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.bottle-card-img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.section-why h2 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.section-why h3 {
+  font-size: 24px;
+  font-family: var(--font-sans);
+  color: var(--text-body);
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.section-text-content p {
+  margin-bottom: 16px;
+  font-size: 17px;
+}
+
+/* ---------- BENEFITS ---------- */
+
+.section-benefits h2 {
+  font-size: 42px;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.benefit-grid {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.benefit-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  padding: 60px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.benefit-item:last-child {
+  border-bottom: none;
+}
+
+.benefit-image {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.benefit-text h3 {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.benefit-text p {
+  font-size: 17px;
+}
+
+/* ---------- WHO IS FOR ---------- */
+
+.section-who {
+  background: var(--bg);
+}
+
+.who-heading {
+  font-size: 42px;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.who-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.who-card-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.who-description {
+  max-width: 900px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--text-heading);
+}
+
+/* ---------- TASTE EXPERIENCE (FIXED) ---------- */
+
+.section-taste h2 {
+    font-size: 42px;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Ensures 3 equal columns */
+  gap: 30px;
+  width: 100%;
+  align-items: stretch; /* Makes all cards same height */
+}
+
+.testimonial-card {
+  /* background: var(--card-bg); */
+  padding: 40px 30px;
+  border-radius: 16px ;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease;
+  border: solid #E9BE84 2px;
+}
+
+.testimonial-card:hover {
+    border-color: var(--border);
+    transform: translateY(-5px);
+}
+
+.stars {
+  color: var(--accent);
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.quote {
+  font-family: var(--font-heading); /* Serif font for quote */
+  font-size: 19px;
+  font-style: italic;
+  color: var(--text-heading);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.role {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-body);
+  margin-top: auto; /* Pushes role to bottom */
+}
+
+/* ---------- FOOTER (FIXED) ---------- */
+
+.footer {
+  padding: 80px 80px 30px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 40px;
+  max-width: 1200px;
+  margin: 0 auto 40px;
+}
+
+/* Flex Item 1: Brand */
+.footer-brand {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.footer-brand .brand-name {
+  font-size: 24px;
+}
+.footer-brand .logo-mark {
+    width: 100px;
+}
+
+/* Flex Item 2: Center Content */
+.footer-center {
+  flex: 2; /* Takes up double space to ensure centering */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Flex Item 3: Invisible Spacer */
+.footer-spacer {
+    flex: 1;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 16px;
+}
+
+.footer-nav a {
+    text-decoration: none;
+    color: var(--text-heading);
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.footer-tagline {
+  color: var(--text-body);
+  font-size: 15px;
+  margin: 0;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 13px;
+  color: #999;
+  border-top: 1px solid #eee;
+  padding-top: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
