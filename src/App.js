@@ -1,5 +1,9 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useScroll, useTransform, useSpring } from 'framer-motion';
+import { GiWaterBottle } from 'react-icons/gi';
+import { LuSprout } from 'react-icons/lu';
+import { GiKneeCap } from "react-icons/gi";
+import { IoFitnessSharp } from 'react-icons/io5';
 import './App.css';
 import logo from './assets/logo1.png';
 import hero from './assets/hero.png';
@@ -31,7 +35,7 @@ const AnimateOnScroll = ({ children, variants, delay = 0 }) => {
 };
 
 function App() {
-
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const heroRef = useRef(null);
 
   // Get scroll progress for parallax
@@ -62,6 +66,7 @@ function App() {
   // Smooth scroll handler for navigation links
   const handleSmoothScroll = (e, targetId) => {
     e.preventDefault();
+    setMobileMenuOpen(false); // Close mobile menu when clicking a link
     const element = document.querySelector(targetId);
     if (element) {
       const offset = 88; // navbar height
@@ -202,14 +207,62 @@ function App() {
 
           {/* Mobile Menu Icon */}
           <motion.div
-            className="mobile-menu-icon"
+            className={`mobile-menu-icon ${mobileMenuOpen ? 'open' : ''}`}
             whileTap={{ scale: 0.9 }}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             <span></span>
             <span></span>
             <span></span>
           </motion.div>
         </div>
+
+        {/* Mobile Menu Overlay */}
+        <motion.div
+          className="mobile-menu"
+          initial={{ x: '100%' }}
+          animate={{ x: mobileMenuOpen ? 0 : '100%' }}
+          transition={{ type: 'tween', duration: 0.3 }}
+        >
+          <nav className="mobile-menu-nav">
+            <motion.a
+              href="#home"
+              onClick={(e) => handleSmoothScroll(e, '#home')}
+              whileTap={{ scale: 0.95 }}
+            >
+              Home
+            </motion.a>
+            <motion.a
+              href="#why"
+              onClick={(e) => handleSmoothScroll(e, '#why')}
+              whileTap={{ scale: 0.95 }}
+            >
+              Why Sesamune
+            </motion.a>
+            <motion.a
+              href="#benefits"
+              onClick={(e) => handleSmoothScroll(e, '#benefits')}
+              whileTap={{ scale: 0.95 }}
+            >
+              Benefits
+            </motion.a>
+            <motion.a
+              href="#story"
+              onClick={(e) => handleSmoothScroll(e, '#story')}
+              whileTap={{ scale: 0.95 }}
+            >
+              Our Story
+            </motion.a>
+            <motion.a
+              href="#contact"
+              onClick={(e) => handleSmoothScroll(e, '#contact')}
+              className="mobile-nav-contact"
+              whileTap={{ scale: 0.95 }}
+            >
+              Contact
+            </motion.a>
+          </nav>
+        </motion.div>
       </motion.header>
 
       <main>
@@ -341,7 +394,7 @@ function App() {
                 </motion.h2>
                 <h3>Fuel Without Borrowing From Tomorrow</h3>
                 <div className="section-text-content">
-                  <p>Most health drinks promise quick energy, but that energy comes at a cost &mdash; sudden spikes, inevitable crashes, and synthetic fixes that don&apos;t support long-term health.</p>
+                  <p>Most health drinks promise quick energy, but that energy comes at a cost sudden spikes, inevitable crashes, and synthetic fixes that don&apos;t support long-term health.</p>
                   <p>Sesamune takes a different approach. It is built on the principle that real energy should be steady, not instant, and nourishing rather than overstimulating.</p>
                   <p>It follows the way traditional nutrition has always worked: slow, mineral-rich, balanced, and easy for the body to absorb.</p>
                   <p>This is not a shortcut. It&apos;s a return to fundamentals done right.</p>
@@ -385,7 +438,7 @@ function App() {
                     viewport={{ once: true }}
                   >
                     <h3>Nutrient Density You Can Measure</h3>
-                    <p>Whole-food nutrition from sesame and jaggery &mdash; delivering naturally occurring iron, calcium, magnesium, plant protein, healthy fats, and essential trace minerals. Clean, bioavailable nutrition your body actually absorbs.</p>
+                    <p>Whole-food nutrition from sesame and jaggery delivering naturally occurring iron, calcium, magnesium, plant protein, healthy fats, and essential trace minerals. Clean, bioavailable nutrition your body actually absorbs.</p>
                   </motion.div>
                 </article>
               </AnimateOnScroll>
@@ -490,30 +543,6 @@ function App() {
               variants={staggerContainer}
             >
               <motion.img
-                src={who1}
-                alt="Lifestyle 1"
-                className="who-card-img"
-                variants={scaleIn}
-                whileHover={{
-                  y: -15,
-                  scale: 1.05,
-                  boxShadow: "0 20px 40px rgba(0,0,0,0.15)"
-                }}
-                transition={{ duration: 0.3 }}
-              />
-              <motion.img
-                src={who2}
-                alt="Lifestyle 2"
-                className="who-card-img"
-                variants={scaleIn}
-                whileHover={{
-                  y: -15,
-                  scale: 1.05,
-                  boxShadow: "0 20px 40px rgba(0,0,0,0.15)"
-                }}
-                transition={{ duration: 0.3 }}
-              />
-              <motion.img
                 src={who3}
                 alt="Lifestyle 3"
                 className="who-card-img"
@@ -525,20 +554,108 @@ function App() {
                 }}
                 transition={{ duration: 0.3 }}
               />
-            </motion.div>
 
-            <AnimateOnScroll variants={fadeInUp}>
-              <p className="who-description">
-                Sesamune is designed for professionals seeking steady energy without burnout,
-                athletes who prefer food-based nutrition over powders, women who need iron that
-                is gentle on digestion, parents choosing better daily nourishment, older adults
-                focused on bone health, and plant-based eaters who expect complete nutrition.
-                <br /><br />
-                If you read ingredient lists, Sesamune is for you.
-              </p>
-            </AnimateOnScroll>
+              <AnimateOnScroll variants={fadeInRight}>
+                <p className="who-description">
+                  Sesamune is thoughtfully designed for people who care about clean, everyday nutrition professionals seeking steady energy without burnout, athletes who prefer real food over powders, women who need iron that’s gentle on digestion, parents choosing better nourishment for their families, older adults focused on bone health and plant-based eaters looking for complete nutrition. Made from just whole sesame seeds and natural jaggery, Sesamune keeps ingredients simple and clean, delivering natural minerals and healthy fats that support daily energy and strength.
+
+                  <strong>Made for: athletes and active lifestyles, vegan and plant-based diets, children and families, yoga and wellness practitioners, and older adults alike.</strong>
+
+
+
+
+                </p>
+              </AnimateOnScroll>
+
+            </motion.div>
           </div>
         </section>
+
+        {/* WHY PEOPLE CHOOSE SESAMUNE SECTION */}
+        <section className="section section-why-choose">
+          <div className="section-inner column">
+            <AnimateOnScroll variants={fadeInUp}>
+              <motion.h2
+                className="why-choose-heading"
+                whileInView={{ scale: [0.9, 1] }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+              >
+                WHY PEOPLE CHOOSE SESAMUNE
+              </motion.h2>
+            </AnimateOnScroll>
+
+            <motion.div
+              className="why-choose-grid"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={staggerContainer}
+            >
+              {/* Card 1 - Fuel Without the Crash */}
+              <motion.article className="why-choose-card" variants={fadeInUp}>
+                <motion.div
+                  className="why-choose-icon-wrapper"
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <GiWaterBottle className="why-choose-icon" />
+                </motion.div>
+                <div className="why-choose-text">
+                  <h3>Fuel Without the Crash</h3>
+                  <p>No stimulants or artificial boosters. Provides steady energy for training, matches and recovery.</p>
+                </div>
+              </motion.article>
+
+              {/* Card 2 - Built for Endurance */}
+              <motion.article className="why-choose-card" variants={fadeInUp}>
+                <motion.div
+                  className="why-choose-icon-wrapper"
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <LuSprout className="why-choose-icon" />
+                </motion.div>
+                <div className="why-choose-text">
+                  <h3>Built for Endurance</h3>
+                  <p>Made with natural fats, plant protein and slow-release sugars for long-lasting performance without jitters.</p>
+                </div>
+              </motion.article>
+
+              {/* Card 3 - Stronger Bones & Joints */}
+              <motion.article className="why-choose-card" variants={fadeInUp}>
+                <motion.div
+                  className="why-choose-icon-wrapper"
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <GiKneeCap className="why-choose-icon" />
+                </motion.div>
+                <div className="why-choose-text">
+                  <h3>Stronger Bones & Joints</h3>
+                  <p>Rich in calcium, magnesium and manganese to support bones, muscles and joint health.</p>
+                </div>
+              </motion.article>
+
+              {/* Card 4 - Iron That Works */}
+              <motion.article className="why-choose-card" variants={fadeInUp}>
+                <motion.div
+                  className="why-choose-icon-wrapper"
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <IoFitnessSharp className="why-choose-icon" />
+                </motion.div>
+                <div className="why-choose-text">
+                  <h3>Iron That Works</h3>
+                  <p>Natural, easy-to-digest iron suited for athletes, women and plant-based diets.</p>
+                </div>
+              </motion.article>
+            </motion.div>
+          </div>
+        </section>
+
+
 
         {/* TASTE EXPERIENCE SECTION */}
         <section className="section section-taste">
@@ -624,6 +741,113 @@ function App() {
         </section>
       </main>
 
+      {/* CONTACT SECTION */}
+      <section className="section section-contact">
+        <div className="section-inner column">
+          <AnimateOnScroll variants={fadeInUp}>
+            <motion.h2
+              className="contact-heading"
+              whileInView={{ scale: [0.9, 1] }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+            >
+              Get In Touch
+            </motion.h2>
+            <p className="contact-subheading">
+              We'd love to hear from you. Reach out to us through any of the channels below.
+            </p>
+          </AnimateOnScroll>
+
+          <motion.div
+            className="contact-grid"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={staggerContainer}
+          >
+            {/* Email Card */}
+            <motion.a
+              href="mailto:sesamune.wellness@gmail.com"
+              className="contact-card"
+              variants={fadeInUp}
+              whileHover={{
+                y: -10,
+                boxShadow: "0 20px 40px rgba(0,0,0,0.15)"
+              }}
+              transition={{ duration: 0.3 }}
+            >
+              <motion.div
+                className="contact-icon"
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                transition={{ duration: 0.3 }}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M22 6l-10 7L2 6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </motion.div>
+              <h3>Email</h3>
+              <p>sesamune.wellness@gmail.com</p>
+            </motion.a>
+
+            {/* Phone Card 1 */}
+            <motion.a
+              href="tel:+918722610066"
+              href="tel:+919663497122"
+              className="contact-card"
+              variants={fadeInUp}
+              whileHover={{
+                y: -10,
+                boxShadow: "0 20px 40px rgba(0,0,0,0.15)"
+              }}
+              transition={{ duration: 0.3 }}
+            >
+              <motion.div
+                className="contact-icon"
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                transition={{ duration: 0.3 }}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </motion.div>
+              <h3>Phone</h3>
+              <p>+91 87226 10066</p>
+              <p>+91 96634 97122</p>
+              <p>+91 98444 68159</p>
+            </motion.a>
+
+            {/* Instagram Card */}
+            <motion.a
+              href="https://www.instagram.com/sesamune/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-card"
+              variants={fadeInUp}
+              whileHover={{
+                y: -10,
+                boxShadow: "0 20px 40px rgba(0,0,0,0.15)"
+              }}
+              transition={{ duration: 0.3 }}
+            >
+              <motion.div
+                className="contact-icon"
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                transition={{ duration: 0.3 }}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" strokeLinecap="round" strokeLinejoin="round" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </motion.div>
+              <h3>Instagram</h3>
+              <p>@sesamune</p>
+            </motion.a>
+          </motion.div>
+        </div>
+      </section>
+
       {/* FOOTER */}
       <footer id="contact" className="footer">
         <motion.div
@@ -696,7 +920,12 @@ function App() {
           viewport={{ once: true }}
           transition={{ delay: 0.5 }}
         >
-          <span>© 2025 Sesamune. All rights reserved.</span>
+          <div className="footer-bottom-content">
+            <span>© 2026 Sesamune. All rights reserved.</span>
+            <span className="footer-credit">
+              Designed and Developed by <a href="https://brandandbrandz.com" target="_blank" rel="noopener noreferrer">BrandAndBrandz</a>
+            </span>
+          </div>
         </motion.div>
       </footer>
     </div>
